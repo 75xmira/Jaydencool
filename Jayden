@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Jayden</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: radial-gradient(circle at top, #ff99cc, #800080, #000);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      color: #ff66b2;
+      text-shadow: 0 0 15px #ff66b2, 0 0 30px #800080;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 20px;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 15px #ff66b2, 0 0 30px #800080; }
+      to { text-shadow: 0 0 30px #ff66b2, 0 0 60px #800080; }
+    }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      color: white;
+      background: linear-gradient(45deg, #ff66b2, #800080);
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff66b2, 0 0 30px #800080;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 1.5rem;
+      color: #fff;
+      text-align: center;
+      max-width: 700px;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .heart, .rose {
+      position: absolute;
+      font-size: 2rem;
+      animation: rise 8s forwards;
+      opacity: 0.9;
+      will-change: transform;
+    }
+
+    .heart {
+      filter: drop-shadow(0 0 10px #ff66b2);
+    }
+
+    .rose {
+      filter: drop-shadow(0 0 10px #ff3366);
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-50vh) scale(1.2); opacity: 0.8; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="welcomeText">HAI JAYDEN 🌸</h1>
+
+  <div class="input-area" id="inputArea">
+    <input type="text" id="dayInput" placeholder="How was your day?">
+    <button onclick="askLove()">Next</button>
+  </div>
+
+  <div class="input-area" id="loveArea" style="display:none;">
+    <input type="text" id="loveInput" placeholder="Who do you love?">
+    <button onclick="respond()">Submit</button>
+  </div>
+
+  <div id="message" class="message"></div>
+
+  <!-- Background song -->
+  <iframe width="0" height="0" 
+    src="https://www.youtube.com/embed/7JGDWKJfgxQ?autoplay=1&loop=1&playlist=7JGDWKJfgxQ" 
+    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+  </iframe>
+
+  <script>
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    // Floating roses (emoji 🌹)
+    function createRose() {
+      const rose = document.createElement('div');
+      rose.classList.add('rose');
+      rose.innerHTML = '🌹';
+      rose.style.left = Math.random() * 100 + 'vw';
+      rose.style.fontSize = (20 + Math.random() * 35) + 'px';
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), 8000);
+    }
+
+    // Step 1: Ask love after day input
+    function askLove() {
+      const input = document.getElementById('dayInput').value;
+      if(input.trim() === ""){
+        alert("Please tell me about your day first 💕");
+      } else {
+        document.getElementById('inputArea').style.display = "none";
+        document.getElementById('loveArea').style.display = "flex";
+      }
+    }
+
+    // Step 2: Respond with message
+    function respond(){
+      const name = document.getElementById('loveInput').value;
+      const loveArea = document.getElementById('loveArea');
+      const messageDiv = document.getElementById('message');
+      const welcomeText = document.getElementById('welcomeText');
+
+      if(name.trim() === ""){
+        alert("Please tell me who you love 💕");
+      } else {
+        // Hide inputs and welcome
+        loveArea.style.display = "none";
+        welcomeText.style.display = "none";
+
+        // Pop hearts and roses
+        for(let i=0; i<20; i++){
+          setTimeout(createHeart, i * 300);
+          setTimeout(createRose, i * 400);
+        }
+
+        // Typing effect
+        setTimeout(() => {
+          const text = `Well, ${name} loves you too 💖🌹`;
+          messageDiv.innerHTML = "";
+          messageDiv.style.opacity = "1";
+
+          let i = 0;
+          function typeWriter() {
+            if (i < text.length) {
+              messageDiv.innerHTML += text.charAt(i);
+              i++;
+              setTimeout(typeWriter, 50);
+            }
+          }
+          typeWriter();
+        }, 2000);
+      }
+    }
+  </script>
+</body>
+</html>
